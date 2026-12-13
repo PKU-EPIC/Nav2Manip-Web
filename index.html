@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav2Manip | Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model</title>
+<meta name="description" content="Nav2Manip: a unified vision-language-action model that follows language instructions from long-horizon navigation across rooms all the way to physical grasping, trained only in simulation and transferred zero-shot to real robots.">
+<meta property="og:title" content="Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model">
+<meta property="og:description" content="One policy from cross-room navigation to physical grasping. Trained in simulation, zero-shot on real robots.">
+<link rel="canonical" href="https://pku-epic.github.io/Nav2Manip-Web/">
+<meta property="og:url" content="https://pku-epic.github.io/Nav2Manip-Web/">
+<meta property="og:image" content="https://pku-epic.github.io/Nav2Manip-Web/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">Nav<span>2</span>Manip</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#video">Video</a>
+      <a href="#method">Method</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#results">Results</a>
+      <a href="#real">Real World</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero.jpg">
+    <source src="assets/videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Vision-Language Navigation &amp; Manipulation</p>
+    <h1 class="title">Nav<span class="two">2</span>Manip</h1>
+    <p class="subtitle">Bridging Long-Horizon Navigation and Physical Manipulation <em>with a Unified Model</em></p>
+
+    <p class="authors">
+      <span>Jiahang Liu<sup>1,3,*</sup></span><span>Tianyu Xu<sup>1,3,*</sup></span><span>Wenbo Cui<sup>3,*</sup></span><span>Renshuo Chi<sup>1,2,*</sup></span><span>Zhiyong Wang<sup>3</sup></span>
+      <span>Lu Yue<sup>1,3</sup></span><span>Minghan Li<sup>3</sup></span><span>Jiawei Chen<sup>1,3</sup></span><span>Ruochen Xu<sup>3,&dagger;</sup></span><span>Zhizheng Zhang<sup>3,&dagger;</sup></span><span>He Wang<sup>3,&dagger;</sup></span>
+    </p>
+    <p class="affils"><span><sup>1</sup>Peking University</span><span><sup>2</sup>Tsinghua University</span><span><sup>3</sup>Galbot</span></p>
+    <p class="affils"><span><sup>*</sup>Equal Contribution</span><span><sup>&dagger;</sup>Equal Advising</span></p>
+
+    <div class="cta">
+      <span class="btn" data-soon><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" /></svg>arXiv<span class="soon">Soon</span></span>
+      <a class="btn" href="#video"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" /></svg>Video</a>
+      <span class="btn" data-soon><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg>Code<span class="soon">Soon</span></span>
+      <span class="btn" data-soon><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>Benchmark &amp; Data<span class="soon">Soon</span></span>
+    </div>
+  </div>
+  <a href="#overview" class="scroll-cue" aria-label="Scroll to overview"><span></span></a>
+</section>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <figure class="figure teaser reveal">
+      <img src="assets/img/teaser.webp" alt="Nav2Manip overview: a unified model trained on hundreds of simulated homes, deployed zero-shot in real rest areas and bedrooms." loading="eager" width="2400" height="1203">
+      <figcaption><b>Nav2Manip</b> follows language instructions through long-horizon navigation and physical grasping with a single policy, trained in simulation and transferred zero-shot to real-world environments.</figcaption>
+    </figure>
+
+    <div class="cols-2 abstract reveal">
+      <div>
+        <h2 class="h2">Abstract</h2>
+        <p class="lede">One policy, from the doorway to the grasp.</p>
+      </div>
+      <div class="prose">
+        <p>General-purpose household robots are expected to follow language instructions across rooms, integrating long-horizon navigation with precise object interaction. However, the separation of navigation and manipulation introduces brittle execution handoffs, hindering reliable mobile manipulation and scalable learning from heterogeneous embodied data.</p>
+        <p>We introduce <b>Nav2Manip</b>, to our knowledge the first unified model for Vision-Language Navigation and Manipulation (VLNM) that continuously follows route-level language instructions from long-horizon navigation across rooms through physical grasping, with zero-shot sim-to-real transfer. To reconcile the conflicting memory demands of navigation and manipulation, we introduce <b>Asymmetric Temporal Memory</b>, which channels historical context through current representations to guide action generation. <b>Correlation-Aware Noise Forcing</b> facilitates coordinated whole-body action generation by learning an observation-conditioned, full-covariance Gaussian source for flow matching.</p>
+        <p>We establish <b>Nav2Manip-Bench</b>, a benchmark requiring robots to navigate to designated locations and physically grasp target objects under natural-language guidance. Trained on only simulated data, Nav2Manip improves Success Rate by 18.8 percentage points over the baseline on Nav2Manip-Bench and successfully transfers to physical robots without real-world fine-tuning. We will release the benchmark, the data and the model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="sec sec-dark" id="video">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Video</p>
+      <h2 class="h2">Watch it on a real robot</h2>
+      <p class="sec-sub">The supplementary video walks through the task and the method, then shows the robot following instructions in four real scenes. The gallery below features 28 selected recordings from real-world trials.</p>
+    </div>
+    <div class="player reveal">
+      <video id="main-video" controls preload="metadata" playsinline poster="assets/img/video_poster.jpg">
+        <source src="assets/videos/nav2manip.mp4" type="video/mp4">
+        <track kind="subtitles" src="assets/videos/nav2manip.en.vtt" srclang="en" label="English" default>
+      </video>
+    </div>
+    <ol class="chapters reveal" id="chapters"></ol>
+
+    <div class="gallery-head reveal cases-top interactive">
+      <h3 class="h3">Real-world cases</h3>
+      <p>Uncut real-time recordings, including cases that were not in the supplementary video. Select a recording to view the full task. On desktop, hover for a preview.</p>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter cases"></div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <noscript><p>Enable JavaScript to explore individual trials and interactive charts.</p></noscript>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="sec" id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Method</p>
+      <h2 class="h2">A single VLA policy for the whole task</h2>
+      <p class="sec-sub">At every step the policy reads the instruction, the current head and wrist cameras, its proprioceptive state and a compressed history of past head views, and predicts the next 50 steps of an <b>11-D whole-body action</b>: 6-DoF end-effector, gripper, 3-DoF base and torso height. There is no switch between a navigation and a manipulation policy.</p>
+    </div>
+    <figure class="figure reveal">
+      <img src="assets/img/method.webp" alt="Architecture: pre-trained VLM with time-embedded history tokens, asymmetric attention mask, and a correlation-aware noise generator feeding the flow-matching action expert." loading="lazy" width="2400" height="925">
+      <figcaption><b>Overview.</b> Asymmetric Temporal Memory preserves navigation context while limiting historical interference; Correlation-Aware Noise Forcing predicts a correlated Gaussian source for coordinated whole-body action generation.</figcaption>
+    </figure>
+
+    <div class="cards-2">
+      <article class="card reveal">
+        <div class="card-tag">ATM</div>
+        <h3>Asymmetric Temporal Memory</h3>
+        <p class="card-q">Navigation needs the past. Grasping needs the present.</p>
+        <p>Up to <i>N</i> past head-camera frames are pooled and stamped with a <b>multi-scale time embedding</b> (log-spaced sinusoids plus linear and log age). Inside the VLM, history and current tokens attend to each other freely, but the action expert is <b>masked from history</b>: the past can only reach actions <i>through</i> the current representations.</p>
+        <div class="mask-demo interactive" aria-label="Attention mask: rows are queries, columns are keys">
+          <div class="mask-grid" id="mask-grid"></div>
+          <div class="mask-legend">
+            <span><i class="sw sw-on"></i>attends</span>
+            <span><i class="sw sw-off"></i>masked</span>
+            <button class="chip" id="mask-toggle" aria-pressed="false">Show naïve full attention</button>
+          </div>
+        </div>
+        <div class="time-demo interactive">
+          <h4 class="demo-h">Time-aware memory</h4>
+          <p class="demo-p">16 past frames, evenly spaced from the episode start to now, are pooled 4×4 (256 → 16 tokens each) and stamped with their age Δt: linear and log age plus sin/cos at 16 log-spaced periods from 0.1 s to 30 s (34 features, clipped at 30 s).</p>
+          <canvas id="time-canvas" width="480" height="236" aria-label="Sampled history frames on the episode timeline and their 34-D time features"></canvas>
+          <label class="time-ctl">Episode time <input type="range" id="time-slider" min="0.5" max="60" step="0.1" value="42"> <output id="time-t">42.0 s</output></label>
+          <p class="demo-note">Rows: memory frames, oldest on top, and the current frame. Teal &gt; 0, orange &lt; 0. Computed with the paper's settings.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-tag">CANF</div>
+        <h3>Correlation-Aware Noise Forcing</h3>
+        <p class="card-q">Base and arm should move together, starting from the noise.</p>
+        <p>Flow matching usually starts from isotropic noise, leaving every base-arm coupling to the flow network. CANF uses <b>11 action-coordinate queries</b> to predict, per horizon step, a mean <span class="m">μ</span> and a <b>full Cholesky factor</b> <span class="m">Γ</span>, and samples the source as <span class="m">z = μ + Γε</span>. The heads start out recovering N(0, I) and are trained end-to-end with the usual flow-matching loss.</p>
+        <div class="noise-demo interactive">
+          <div class="noise-stages" role="tablist" aria-label="Task stage">
+            <button role="tab" data-st="0" aria-selected="true">1 · Navigate</button>
+            <button role="tab" data-st="1" aria-selected="false">2 · Approach</button>
+            <button role="tab" data-st="2" aria-selected="false">3 · Grasp</button>
+            <button role="tab" data-st="3" aria-selected="false">4 · Retreat</button>
+          </div>
+          <canvas id="noise-canvas" width="560" height="270" aria-label="Samples from isotropic versus stage-dependent correlated source noise"></canvas>
+          <div class="noise-labels"><span>isotropic N(0, I): the same at every stage</span><span>CANF: N(<span class="m">μ</span>, <span class="m">ΓΓ</span><sup>⊤</sup>), predicted from the observation</span></div>
+          <p class="noise-cap" id="noise-cap"></p>
+          <p class="noise-res">Does the correlation matter? Keeping CANF but dropping its off-diagonal terms (<i>Diag</i>) lowers the Unseen-Long success rate from <b>25.6%</b> to <b>20.4%</b>.</p>
+          <p class="noise-note">Illustrative 2-D slice (base forward × arm reach) of the 11-D source; values are hand-picked to show the idea, not learned ones. The same ε samples are used in both panels.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENCHMARK ============ -->
+<section class="sec sec-tint" id="benchmark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Simulator &amp; Benchmark</p>
+      <h2 class="h2">Nav2Manip-Bench</h2>
+      <p class="sec-sub">MuJoCo physics for contact and collision, Isaac Sim for photorealistic rendering, and a planning-based expert that jointly reasons about the route, a grasp-feasible base pose and the grasp itself.</p>
+    </div>
+    <div class="numbers reveal">
+      <div><b>320</b><span>household scenes</span></div>
+      <div><b>200+</b><span>support platforms</span></div>
+      <div><b>500+</b><span>graspable objects</span></div>
+      <div><b>1,600</b><span>benchmark episodes</span></div>
+      <div><b>40</b><span>evaluation scenes</span></div>
+    </div>
+    <figure class="figure reveal">
+      <img src="assets/img/simulator.webp" alt="Benchmark assets and diagnostic task examples." loading="lazy" width="2400" height="949">
+      <figcaption><b>Assets and task examples.</b> Episodes are split into Short / Long horizon and Seen / Unseen scenes (400 each), each with a <i>Fine</i> and a <i>Coarse</i> instruction. A success requires grasping the target and returning to rest, with no prohibited collision or disturbance.</figcaption>
+    </figure>
+    <div class="cards-3">
+      <article class="card small reveal"><h3>Obstacle-Aware Manipulation</h3><p>Collision-aware grasping with tabletop clutter, constrained spaces and reach-over obstacles.</p></article>
+      <article class="card small reveal"><h3>Manipulation-Aware Navigation</h3><p>Choosing a base pose the arm can actually grasp from: detour-to-grasp and repositioning.</p></article>
+      <article class="card small reveal"><h3>Disambiguation</h3><p>Finding the right object among visually or semantically similar distractors.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Results</p>
+      <h2 class="h2">One model beats specialists and two-stage pipelines</h2>
+      <p class="sec-sub">Violation-free Success Rate (%) on Nav2Manip-Bench. All baselines are trained on the same demonstrations with the same whole-body action space. † NavFoM for navigation, then π<sub>0.5</sub> for manipulation.</p>
+    </div>
+
+    <div class="chart-card reveal interactive">
+      <div class="chart-toolbar">
+        <div class="seg" role="tablist" aria-label="Split">
+          <button role="tab" aria-selected="true" data-split="avg">Average</button>
+          <button role="tab" aria-selected="false" data-split="ss">Seen · Short</button>
+          <button role="tab" aria-selected="false" data-split="sl">Seen · Long</button>
+          <button role="tab" aria-selected="false" data-split="us">Unseen · Short</button>
+          <button role="tab" aria-selected="false" data-split="ul">Unseen · Long</button>
+        </div>
+        <div class="seg" role="tablist" aria-label="Instruction">
+          <button role="tab" aria-selected="true" data-instr="fine">Fine</button>
+          <button role="tab" aria-selected="false" data-instr="coarse">Coarse</button>
+        </div>
+      </div>
+      <div class="bars" id="main-bars"></div>
+      <div class="tip" id="tip" role="tooltip"></div>
+      <details class="table-view">
+        <summary>Full table</summary>
+        <div class="table-scroll"><table class="tbl" id="main-table"></table></div>
+      </details>
+    </div>
+
+    <div class="cards-2 results-2">
+      <article class="card reveal">
+        <h3>Ablations <span class="muted">· Unseen-Long, avg. SR</span></h3>
+        <p>Each component adds to the π<sub>0.5</sub> base. Removing CANF's off-diagonal terms (<i>Diag</i>) costs 5.2 points: the correlations matter, not just the learned mean and scale.</p>
+        <div class="steps" id="ablation"></div>
+      </article>
+      <article class="card reveal">
+        <h3>RoboCasa365 <span class="muted">· official multi-task protocol</span></h3>
+        <p>Trained only on RoboCasa365 data: the design, not our data, carries over to richer interactions, with compositional tasks gaining the most.</p>
+        <div class="tbl-wrap">
+          <table class="tbl compact">
+            <thead><tr><th>Method</th><th>Atomic</th><th>Comp. Seen</th><th>Comp. Unseen</th><th>Overall</th></tr></thead>
+            <tbody>
+              <tr><td>π<sub>0.5</sub></td><td>39.6</td><td>7.1</td><td>1.2</td><td>16.9</td></tr>
+              <tr><td>GR00T N1.6</td><td>51.1</td><td>9.4</td><td>1.7</td><td>21.9</td></tr>
+              <tr class="ours"><td>Nav2Manip</td><td>61.0</td><td>21.9</td><td>12.4</td><td>32.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="cols-2 qual">
+      <div class="qual-text reveal">
+        <h3 class="h3">Why memory matters</h3>
+        <p>Instructions like <q>enter through the <i>second</i> door</q> or <q>grasp the bottle from the <i>other side</i> of the table</q> cannot be resolved from the current frame alone: the policy has to remember doorways it already passed and targets that have left its view.</p>
+        <p>Without history (red) the policy loses track of its progress; with history (blue) it completes the route. NavFoM and MemoryVLA also use memory, yet score low: <b>how</b> history reaches the action matters as much as having it.</p>
+      </div>
+      <figure class="figure reveal">
+        <img src="assets/img/history.webp" alt="Rollouts without history (red) and with history (blue)." loading="lazy" width="2400" height="2061">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REAL WORLD ============ -->
+<section class="sec sec-dark" id="real">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Real World · Zero-Shot</p>
+      <h2 class="h2">Trained in simulation. Deployed as is.</h2>
+      <p class="sec-sub">The simulation-trained policy runs on a Galbot G1 with no real-world fine-tuning. Across <b>100 trials in four indoor scenes</b> it completes 58% of tasks end to end: navigate, grasp, return to rest.</p>
+    </div>
+
+    <div class="scene-bars reveal" id="scene-bars"></div>
+
+
+  </div>
+</section>
+
+<!-- ============ BIBTEX ============ -->
+<section class="sec" id="bibtex">
+  <div class="wrap narrow">
+    <div class="sec-head reveal">
+      <p class="kicker">Citation</p>
+      <h2 class="h2">BibTeX</h2>
+    </div>
+    <div class="bib reveal">
+      <button class="copy interactive" id="copy-bib" aria-label="Copy BibTeX">Copy</button>
+<pre id="bib-text"><code>@article{nav2manip2026,
+  title   = {Nav2Manip: Bridging Long-Horizon Navigation and
+             Physical Manipulation with a Unified Model},
+  author  = {Liu, Jiahang and Xu, Tianyu and Cui, Wenbo and Chi, Renshuo and
+             Wang, Zhiyong and Yue, Lu and Li, Minghan and Chen, Jiawei and
+             Xu, Ruochen and Zhang, Zhizheng and Wang, He},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span class="brand small">Nav<span>2</span>Manip</span> &middot; Project page source is free to borrow; please link back.</p>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" inert aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-card">
+    <button class="lb-x" id="lb-x" aria-label="Close">&times;</button>
+    <video id="lb-video" controls playsinline preload="metadata"></video>
+    <div class="lb-meta">
+      <div>
+        <p class="lb-cat" id="lb-cat"></p>
+        <h4 id="lb-title"></h4>
+        <p class="lb-instr" id="lb-instr"></p>
+      </div>
+      <div class="speed" role="group" aria-label="Playback speed">
+        <span>Speed</span>
+        <button data-rate="1">1×</button><button data-rate="2" aria-pressed="true">2×</button><button data-rate="4">4×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

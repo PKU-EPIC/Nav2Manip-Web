@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:04.300 --> 00:00:06.250
+A robot gets one instruction.
+
+2
+00:00:06.600 --> 00:00:09.850
+To follow it, a household robot must move across rooms,
+
+3
+00:00:09.870 --> 00:00:11.250
+guided by language,
+
+4
+00:00:13.500 --> 00:00:15.650
+and then physically grasp the target.
+
+5
+00:00:17.600 --> 00:00:21.005
+The Nav2Manip simulator spans over three hundred scenes,
+
+6
+00:00:21.025 --> 00:00:24.150
+two hundred platforms and five hundred objects,
+
+7
+00:00:24.600 --> 00:00:27.953
+providing expert demonstrations that join navigation and
+
+8
+00:00:27.973 --> 00:00:30.150
+physics-based grasping at scale.
+
+9
+00:00:31.000 --> 00:00:33.850
+On top of it, we train one unified policy.
+
+10
+00:00:34.600 --> 00:00:37.715
+It sees past head views, current head and wrist views,
+
+11
+00:00:37.735 --> 00:00:38.877
+and the instruction,
+
+12
+00:00:38.897 --> 00:00:42.050
+and outputs eleven-dimensional whole-body actions.
+
+13
+00:00:42.200 --> 00:00:45.839
+Asymmetric Temporal Memory compresses past frames and stamps
+
+14
+00:00:45.859 --> 00:00:47.450
+each one with its age.
+
+15
+00:00:48.100 --> 00:00:50.990
+The action expert never attends to history directly,
+
+16
+00:00:51.010 --> 00:00:52.980
+only through the current tokens.
+
+17
+00:00:53.000 --> 00:00:56.222
+Whole-body motion must also be coordinated. Correlation-Aware
+
+18
+00:00:56.242 --> 00:00:59.080
+Noise Forcing gives each action dimension a query,
+
+19
+00:00:59.100 --> 00:01:01.780
+which predict per-dimension means and their full covariance.
+
+20
+00:01:01.800 --> 00:01:04.280
+So flow matching starts from correlated noise.
+
+21
+00:01:04.300 --> 00:01:06.080
+Each query watches its own stage:
+
+22
+00:01:06.100 --> 00:01:07.250
+torso lift,
+
+23
+00:01:08.500 --> 00:01:09.650
+gripper close,
+
+24
+00:01:10.500 --> 00:01:11.650
+base backward,
+
+25
+00:01:12.700 --> 00:01:13.850
+torso down.
+
+26
+00:01:14.600 --> 00:01:16.175
+Trained only in simulation,
+
+27
+00:01:16.195 --> 00:01:18.750
+it transfers zero-shot to a real robot.
+
+28
+00:01:18.800 --> 00:01:19.799
+On the real Galbot,
+
+29
+00:01:19.819 --> 00:01:22.750
+the policy sees three cameras and the instruction,
+
+30
+00:01:23.000 --> 00:01:25.750
+and outputs the same eleven-dimensional action.
+
+31
+00:01:26.400 --> 00:01:29.250
+The third-person camera is for viewing only.
+
+32
+00:01:30.300 --> 00:01:32.450
+First, three tasks back to back.
+
+33
+00:01:34.400 --> 00:01:37.294
+After each grasp, the robot gets a new instruction,
+
+34
+00:01:37.314 --> 00:01:40.650
+and the policy starts a new run from where it stopped.
+
+35
+00:01:52.400 --> 00:01:54.850
+Between tasks, we only move the table.
+
+36
+00:01:57.500 --> 00:02:00.950
+The next instruction sends it to the table at its new spot.
+
+37
+00:02:22.500 --> 00:02:25.450
+Three instructions, three grasps, back to back.
+
+38
+00:02:52.100 --> 00:02:54.050
+Next, a long-horizon task.
+
+39
+00:02:56.700 --> 00:02:59.009
+Identical bottles stand around the room;
+
+40
+00:02:59.029 --> 00:03:01.550
+only one sits at the edge of the table.
+
+41
+00:03:05.500 --> 00:03:08.693
+The robot follows the corridor, passes the curved sofa,
+
+42
+00:03:08.713 --> 00:03:10.950
+and crosses the room to the table.
+
+43
+00:03:30.000 --> 00:03:33.250
+After more than a minute of travel, it grasps the right one.
+
+44
+00:03:38.600 --> 00:03:40.650
+Third, tracking a moving target.
+
+45
+00:03:43.100 --> 00:03:46.350
+While the robot reaches, a person keeps moving the bottle.
+
+46
+00:03:50.500 --> 00:03:53.889
+The policy re-plans from every new frame and follows it,
+
+47
+00:03:53.909 --> 00:03:54.950
+in both runs.
+
+48
+00:04:06.800 --> 00:04:08.650
+Fourth, instruction following.
+
+49
+00:04:11.300 --> 00:04:12.674
+Same start, same scene;
+
+50
+00:04:12.694 --> 00:04:15.550
+only the object in the instruction changes.
+
+51
+00:04:26.500 --> 00:04:28.658
+It picks the red-capped bottle in one run,
+
+52
+00:04:28.678 --> 00:04:30.950
+and the green-labeled one in the other.
+
+53
+00:04:41.800 --> 00:04:43.950
+Fifth, grasping in tight spaces.
+
+54
+00:04:46.500 --> 00:04:49.934
+Narrow shelves and wardrobe compartments leave little room for
+
+55
+00:04:49.954 --> 00:04:50.650
+the arm,
+
+56
+00:04:52.500 --> 00:04:55.450
+so base, torso and arm have to move together.
+
+57
+00:05:13.400 --> 00:05:16.050
+Finally, navigating around obstacles.
+
+58
+00:05:18.100 --> 00:05:20.873
+Sofas, tables and beds block the direct path;
+
+59
+00:05:20.893 --> 00:05:23.750
+the robot steers around them, then grasps.
+
+60
+00:05:30.500 --> 00:05:31.772
+All of this zero-shot,
+
+61
+00:05:31.792 --> 00:05:34.450
+from a policy trained only in simulation.
+
+62
+00:05:44.100 --> 00:05:45.350
+Thanks for watching.
