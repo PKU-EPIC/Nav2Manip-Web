@@ -4,7 +4,7 @@
 
 A single vision-language-action policy guides a robot across rooms and through the final grasp. The project page presents the method, Nav2Manip-Bench results, a video with English subtitles, and 28 real-world demonstrations.
 
-[Project page](https://pku-epic.github.io/Nav2Manip-Web/) · [Video](https://pku-epic.github.io/Nav2Manip-Web/#video) · [Results](https://pku-epic.github.io/Nav2Manip-Web/#results)
+[Project page](https://pku-epic.github.io/Nav2Manip-Web/) · [arXiv:2612.20732](https://arxiv.org/abs/2612.20732) · [Video](https://pku-epic.github.io/Nav2Manip-Web/#video) · [Results](https://pku-epic.github.io/Nav2Manip-Web/#results)
 
 ## Local preview
 
